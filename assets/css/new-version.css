@@ -127,6 +127,24 @@
   50% { opacity: 0.7; }
 }
 
+/* ── TikTok embed overrides ─────────────────────────── */
+.reel-video .tiktok-embed {
+  position: absolute !important;
+  inset: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+  overflow: hidden;
+}
+
+.reel-video .tiktok-embed iframe {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
 /* ── Responsive ─────────────────────────────────────── */
 @media (max-width: 768px) {
   .reel-card {
