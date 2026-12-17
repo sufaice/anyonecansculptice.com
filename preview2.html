@@ -758,6 +758,12 @@
       .gallery-grid { grid-template-columns: 1fr; }
     }
   </style>
+<style>
+  .review-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; transition: all 0.3s ease; }
+  .review-card.expanded .review-text { -webkit-line-clamp: unset; }
+  .review-toggle { display: inline-block; font-size: 0.75rem; color: #533afd; cursor: pointer; margin-top: 0.25rem; font-weight: 400; }
+  .review-toggle:hover { opacity: 0.7; }
+</style>
 </head>
 <body>
 
@@ -825,23 +831,27 @@
         <div class="reviews-track" style="display:flex;gap:1rem;padding:0 calc(50vw - 170px);width:max-content;scroll-snap-type:x mandatory">
           <div class="review-card" style="flex:0 0 320px;scroll-snap-align:center;background:#fff;border-radius:8px;padding:1.5rem;border:1px solid #e5edf5;box-shadow:rgba(50,50,93,0.25) 0px 10px 20px -10px;text-align:left;font-family:'Source Sans 3',sans-serif">
             <div style="font-size:1rem;margin-bottom:0.75rem;letter-spacing:0.1em">⭐⭐⭐⭐⭐</div>
-            <p style="font-size:0.9rem;color:#64748d;line-height:1.6;margin-bottom:1rem;font-style:italic;font-weight:300">"We found this ice carving activity while looking for something to do, and were blown away by Suguru's workshop. We had so much fun, we had a kid's birthday party there a few weeks later! It's great for beginners, you get lots of time to learn the tools and techniques, and get to make a really impressive sculpture."</p>
-            <p style="font-size:0.8rem;color:#273951;font-weight:400">— Kathryn Shaw</p>
+            <p class="review-text" style="font-size:0.9rem;color:#64748d;line-height:1.6;margin-bottom:0.5rem;font-style:italic;font-weight:300">"We found this ice carving activity while looking for something to do, and were blown away by Suguru's workshop. We had so much fun, we had a kid's birthday party there a few weeks later! It's great for beginners, you get lots of time to learn the tools and techniques, and get to make a really impressive sculpture."</p>
+            <span class="review-toggle" onclick="this.parentElement.classList.toggle('expanded');this.textContent=this.parentElement.classList.contains('expanded')?'Show less':'Read more'">Read more</span>
+            <p style="font-size:0.8rem;color:#273951;font-weight:400;margin-top:0.5rem">— Kathryn Shaw</p>
           </div>
           <div class="review-card" style="flex:0 0 320px;scroll-snap-align:center;background:#fff;border-radius:8px;padding:1.5rem;border:1px solid #e5edf5;box-shadow:rgba(50,50,93,0.25) 0px 10px 20px -10px;text-align:left;font-family:'Source Sans 3',sans-serif">
             <div style="font-size:1rem;margin-bottom:0.75rem;letter-spacing:0.1em">⭐⭐⭐⭐⭐</div>
-            <p style="font-size:0.9rem;color:#64748d;line-height:1.6;margin-bottom:1rem;font-style:italic;font-weight:300">"My partner and I had an absolute blast learning how to sculpt ice from Suguru. We attended the introductory workshop as a fun birthday activity and it ended up exceeding our expectations. Suguru started with a bit of history about ice carving in Ottawa and the science behind the techniques. We got to play around with a small block, then carved a real shape. It was intuitive and oddly satisfying to play with ice."</p>
-            <p style="font-size:0.8rem;color:#273951;font-weight:400">— Kat Guerin</p>
+            <p class="review-text" style="font-size:0.9rem;color:#64748d;line-height:1.6;margin-bottom:0.5rem;font-style:italic;font-weight:300">"My partner and I had an absolute blast learning how to sculpt ice from Suguru. We attended the introductory workshop as a fun birthday activity and it ended up exceeding our expectations. Suguru started with a bit of history about ice carving in Ottawa and the science behind the techniques. We got to play around with a small block, then carved a real shape. It was intuitive and oddly satisfying to play with ice."</p>
+            <span class="review-toggle" onclick="this.parentElement.classList.toggle('expanded');this.textContent=this.parentElement.classList.contains('expanded')?'Show less':'Read more'">Read more</span>
+            <p style="font-size:0.8rem;color:#273951;font-weight:400;margin-top:0.5rem">— Kat Guerin</p>
           </div>
           <div class="review-card" style="flex:0 0 320px;scroll-snap-align:center;background:#fff;border-radius:8px;padding:1.5rem;border:1px solid #e5edf5;box-shadow:rgba(50,50,93,0.25) 0px 10px 20px -10px;text-align:left;font-family:'Source Sans 3',sans-serif">
             <div style="font-size:1rem;margin-bottom:0.75rem;letter-spacing:0.1em">⭐⭐⭐⭐⭐</div>
-            <p style="font-size:0.9rem;color:#64748d;line-height:1.6;margin-bottom:1rem;font-style:italic;font-weight:300">"Great time! Very cool experience (literally)."</p>
-            <p style="font-size:0.8rem;color:#273951;font-weight:400">— Jess Ritchie</p>
+            <p class="review-text" style="font-size:0.9rem;color:#64748d;line-height:1.6;margin-bottom:0.5rem;font-style:italic;font-weight:300">"Great time! Very cool experience (literally)."</p>
+            <span class="review-toggle" onclick="this.parentElement.classList.toggle('expanded');this.textContent=this.parentElement.classList.contains('expanded')?'Show less':'Read more'">Read more</span>
+            <p style="font-size:0.8rem;color:#273951;font-weight:400;margin-top:0.5rem">— Jess Ritchie</p>
           </div>
           <div class="review-card" style="flex:0 0 320px;scroll-snap-align:center;background:#fff;border-radius:8px;padding:1.5rem;border:1px solid #e5edf5;box-shadow:rgba(50,50,93,0.25) 0px 10px 20px -10px;text-align:left;font-family:'Source Sans 3',sans-serif">
             <div style="font-size:1rem;margin-bottom:0.75rem;letter-spacing:0.1em">⭐⭐⭐⭐⭐</div>
-            <p style="font-size:0.9rem;color:#64748d;line-height:1.6;margin-bottom:1rem;font-style:italic;font-weight:300">"Amazing experience. Carve your very own ice carving using heat transference and other tools. Learn from an award winning ice carver that produces ice sculptures for Winterlude Ottawa. Informative, fun and safe for everyone from kids to seniors. Great value, and you get to keep your creation(s). Suguru is skillful, fun, informative, safety focused and an all around great guy. Recommended for sure!"</p>
-            <p style="font-size:0.8rem;color:#273951;font-weight:400">— Joseph Cook</p>
+            <p class="review-text" style="font-size:0.9rem;color:#64748d;line-height:1.6;margin-bottom:0.5rem;font-style:italic;font-weight:300">"Amazing experience. Carve your very own ice carving using heat transference and other tools. Learn from an award winning ice carver that produces ice sculptures for Winterlude Ottawa. Informative, fun and safe for everyone from kids to seniors. Great value, and you get to keep your creation(s). Suguru is skillful, fun, informative, safety focused and an all around great guy. Recommended for sure!"</p>
+            <span class="review-toggle" onclick="this.parentElement.classList.toggle('expanded');this.textContent=this.parentElement.classList.contains('expanded')?'Show less':'Read more'">Read more</span>
+            <p style="font-size:0.8rem;color:#273951;font-weight:400;margin-top:0.5rem">— Joseph Cook</p>
           </div>
         </div>
       </div>
