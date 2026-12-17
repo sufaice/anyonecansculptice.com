@@ -56,13 +56,98 @@ section+section{padding-top:0}
 .press-link:hover{color:#171717}
 
 /* ===== VIDEO REEL ===== */
-.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem;margin-top:2.5rem}
-.video-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:rgba(0,0,0,0.08) 0px 0px 0px 1px,rgba(0,0,0,0.04) 0px 2px 4px;transition:box-shadow 0.2s,transform 0.2s}
-.video-card:hover{box-shadow:rgba(0,0,0,0.08) 0px 0px 0px 1px,rgba(0,0,0,0.06) 0px 4px 12px;transform:translateY(-2px)}
-.video-card-inner{position:relative;width:100%;aspect-ratio:9/16;background:#f5f5f5}
-.video-card-inner iframe,.video-card-inner blockquote{position:absolute;inset:0;width:100%;height:100%}
-.video-card-inner iframe{border:0}
-.video-label{padding:0.75rem 1rem;font-size:0.8125rem;font-weight:500;color:#525252;border-top:1px solid #f0f0f0}
+.video-reel-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 1rem 0 1.5rem;
+}
+.video-reel-wrapper::-webkit-scrollbar { display: none; }
+.video-reel-track {
+  display: flex;
+  gap: 1.25rem;
+  padding: 0 calc(50vw - 170px);
+  width: max-content;
+  scroll-snap-type: x mandatory;
+}
+.video-card {
+  flex: 0 0 320px;
+  scroll-snap-align: center;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: rgba(0,0,0,0.08) 0px 0px 0px 1px, rgba(0,0,0,0.04) 0px 2px 2px, rgba(0,0,0,0.04) 0px 8px 8px -8px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.video-card:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+.video-card-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #fafafa;
+}
+.video-card-inner iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-card-inner .tiktok-embed {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: unset !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border: none !important;
+}
+.video-card-inner .tiktok-embed iframe {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+.video-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: linear-gradient(135deg, #f5f5f5, #ebebeb);
+  border: 1px dashed #d0d0d0;
+  border-radius: 12px;
+  margin: 4px;
+  color: #999;
+  font-size: 0.85rem;
+  font-family: 'Geist', sans-serif;
+}
+.video-label {
+  padding: 0.75rem 1rem;
+  font-size: 0.8rem;
+  color: #666;
+  font-family: 'Geist', sans-serif;
+}
+.video-hint {
+  color: #999;
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+  text-align: center;
+  font-family: 'Geist Mono', monospace;
+  animation: hint-pulse 2s ease-in-out infinite;
+}
+@keyframes hint-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
 
 /* ===== PLACEHOLDER ===== */
 .reel-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;background:linear-gradient(180deg,#fafafa 0%,#f0f0f0 100%);color:#a3a3a3;gap:0.75rem}
@@ -133,7 +218,6 @@ section+section{padding-top:0}
   .about-layout{grid-template-columns:1fr}
   .press-logos{gap:1.5rem;flex-direction:column;align-items:center}
   .workshops-grid,.events-grid{grid-template-columns:1fr}
-  .video-grid{grid-template-columns:1fr}
   .gallery-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:480px){
@@ -201,81 +285,76 @@ section+section{padding-top:0}
     <p class="mono section-label">Video Reel</p>
     <h2 class="section-label">See It in Action</h2>
     <p class="section-sub">Watch beginners become ice carvers in real time. Each workshop is a new story.</p>
-    <div class="video-grid">
-
-      <!-- TikTok 1 -->
+  </div>
+  <div class="video-reel-wrapper">
+    <div class="video-reel-track">
+      <!-- TikTok 1: Julia Weber -->
       <div class="video-card">
         <div class="video-card-inner">
-          <blockquote class="tiktok-embed" data-video-id="7620966160967814420" style="max-width:100%;min-width:100%"></blockquote>
+          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@juliaxweber/video/7620966160967814420" data-video-id="7620966160967814420" style="max-width:100%;min-width:unset;">
+            <section><a href="https://www.tiktok.com/@juliaxweber/video/7620966160967814420" target="_blank">@juliaxweber</a></section>
+          </blockquote>
         </div>
-        <div class="video-label">@juliaxweber · 2.3M views</div>
+        <div class="video-label">⭐ "Add this to unique things to do in Ottawa" — Julia Weber</div>
       </div>
-
-      <!-- TikTok 2 -->
+      <!-- TikTok 2: ACSI promo -->
       <div class="video-card">
         <div class="video-card-inner">
-          <blockquote class="tiktok-embed" data-video-id="7713379463412698376" style="max-width:100%;min-width:100%"></blockquote>
+          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@anyonecansculptice/video/7713379463412698376" data-video-id="7713379463412698376" style="max-width:100%;min-width:unset;">
+            <section><a href="https://www.tiktok.com/@anyonecansculptice/video/7713379463412698376" target="_blank">@anyonecansculptice</a></section>
+          </blockquote>
         </div>
-        <div class="video-label">@anyonecansculptice · Workshop vibes</div>
+        <div class="video-label">🎬 A unique Canadian experience — our workshop!</div>
       </div>
-
-      <!-- TikTok 3 -->
+      <!-- TikTok 3: ACSI testimonial -->
       <div class="video-card">
         <div class="video-card-inner">
-          <blockquote class="tiktok-embed" data-video-id="7557430369281182983" style="max-width:100%;min-width:100%"></blockquote>
+          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@anyonecansculptice/video/7557430369281182983" data-video-id="7557430369281182983" style="max-width:100%;min-width:unset;">
+            <section><a href="https://www.tiktok.com/@anyonecansculptice/video/7557430369281182983" target="_blank">@anyonecansculptice</a></section>
+          </blockquote>
         </div>
-        <div class="video-label">@anyonecansculptice · Student spotlight</div>
+        <div class="video-label">🎥 Another happy sculptor!</div>
       </div>
-
-      <!-- YouTube 4 -->
+      <!-- YouTube: Kingfisher -->
       <div class="video-card">
         <div class="video-card-inner">
-          <iframe src="https://www.youtube.com/embed/5_Cppy_TBog" allowfullscreen loading="lazy"></iframe>
+          <iframe src="https://www.youtube.com/embed/5_Cppy_TBog?loop=1&playlist=5_Cppy_TBog&rel=0" title="World Championship Kingfisher build" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
         </div>
-        <div class="video-label">Kingfisher ice sculpture</div>
+        <div class="video-label">🏆 2009 World Championship — Kingfisher build</div>
       </div>
-
       <!-- Placeholder 5 -->
       <div class="video-card">
         <div class="video-card-inner">
-          <div class="reel-placeholder">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
-            </svg>
+          <div class="video-placeholder">
+            <span>📹</span>
             <span>More videos coming soon</span>
           </div>
         </div>
-        <div class="video-label">Student compilation · Soon</div>
+        <div class="video-label">🎥 Behind the scenes</div>
       </div>
-
       <!-- Placeholder 6 -->
       <div class="video-card">
         <div class="video-card-inner">
-          <div class="reel-placeholder">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
-            </svg>
+          <div class="video-placeholder">
+            <span>📹</span>
             <span>More videos coming soon</span>
           </div>
         </div>
-        <div class="video-label">Behind the scenes · Soon</div>
+        <div class="video-label">🎥 Student creations</div>
       </div>
-
       <!-- Placeholder 7 -->
       <div class="video-card">
         <div class="video-card-inner">
-          <div class="reel-placeholder">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
-            </svg>
+          <div class="video-placeholder">
+            <span>📹</span>
             <span>More videos coming soon</span>
           </div>
         </div>
-        <div class="video-label">Pro tips · Soon</div>
+        <div class="video-label">🎥 Ice carving close-up</div>
       </div>
-
     </div>
   </div>
+  <p class="video-hint">← Swipe or scroll to see more →</p>
 </section>
 
 <div class="divider"></div>
