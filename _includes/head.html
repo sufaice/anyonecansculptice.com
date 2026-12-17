@@ -1,0 +1,50 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</title>
+<meta name="description" content="{{ site.description }}">
+
+<!-- Open Graph / Social -->
+<meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
+<meta property="og:description" content="{{ site.description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{ site.url }}/assets/heart-workshop.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="{{ site.baseurl }}/assets/favicon.svg">
+<link rel="alternate icon" href="{{ site.baseurl }}/assets/favicon.ico">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Styles -->
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/styles.css">
+
+<!-- Schema: LocalBusiness -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Anyone Can Sculpt Ice",
+  "description": "Hands-on ice sculpting workshops in Ottawa — guided by professional instructors trained in world champion techniques.",
+  "url": "{{ site.url }}",
+  "telephone": "",
+  "email": "ottawa@anyonecansculptice.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "42 Antares Dr, Unit 110",
+    "addressLocality": "Ottawa",
+    "addressRegion": "ON",
+    "postalCode": "K2E 7Y5",
+    "addressCountry": "CA"
+  },
+  "founder": {
+    "@type": "Person",
+    "name": "Suguru Kanbayashi"
+  },
+  "areaServed": "Ottawa, ON"
+}
+</script>
