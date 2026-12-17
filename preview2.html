@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anyone Can Sculpt Ice — Ottawa Ice Sculpting Workshops</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200;0,300;0,400;0,600;0,700;1,300&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-feature-settings: 'ss01' on;
+      font-weight: 300;
+      font-size: 1.125rem;
+      line-height: 1.7;
+      color: #4a4a6a;
+      background: #ffffff;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1, h2, h3, h4 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 300;
+      color: #061b31;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    h1 { font-size: clamp(2.8rem, 7vw, 5rem); }
+    h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); margin-bottom: 1rem; }
+    h3 { font-size: clamp(1.4rem, 3vw, 2rem); }
+    h4 { font-size: 1.25rem; font-weight: 400; color: #533afd; }
+    .section-label {
+      display: inline-block;
+      font-family: 'Source Code Pro', monospace;
+      font-weight: 400;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #533afd;
+      margin-bottom: 0.75rem;
+    }
+    .text-center { text-align: center; }
+    .text-white { color: #ffffff; }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(50,50,93,0.25);
+    }
+    .btn-primary {
+      background: #533afd;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #4328e8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(83,58,253,0.35);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: #ffffff;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      box-shadow: none;
+    }
+    .btn-secondary:hover {
+      border-color: #ffffff;
+      background: rgba(255,255,255,0.06);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #533afd;
+      border: 1.5px solid #533afd;
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: #533afd;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(83,58,253,0.25);
+    }
+
+    /* ===== SECTION SPACING ===== */
+    section { padding: 6rem 0; }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background: #0a0e2a;
+      overflow: hidden;
+      padding: 0;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://www.anyonecansculptice.com/assets/heart-workshop.png') center center / cover no-repeat;
+      opacity: 0.35;
+      z-index: 1;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(10,14,42,0.3) 0%, rgba(10,14,42,0.85) 70%);
+      z-index: 2;
+    }
+    .hero .container {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+    }
+    .hero-content {
+      max-width: 700px;
+    }
+    .champion-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(83,58,253,0.18);
+      border: 1px solid rgba(83,58,253,0.35);
+      border-radius: 100px;
+      padding: 0.4rem 1rem 0.4rem 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #b8aeff;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(6px);
+    }
+    .champion-badge .star {
+      color: #f96bee;
+      font-size: 0.9rem;
+    }
+    .hero h1 {
+      color: #ffffff;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(135deg, #533afd, #f96bee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 560px;
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+    .hero-cta-group .btn-primary {
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+    }
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+    }
+    .hero-trust .avatars {
+      display: flex;
+    }
+    .hero-trust .avatars span {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 2px solid #0a0e2a;
+      margin-left: -6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .hero-trust .avatars span:first-child { margin-left: 0; }
+    .hero-trust .avatars span:nth-child(1) { background: #533afd; }
+    .hero-trust .avatars span:nth-child(2) { background: #ea2261; }
+    .hero-trust .avatars span:nth-child(3) { background: #f96bee; }
+    .hero-trust .avatars span:nth-child(4) { background: #061b31; }
+
+    /* ============================================================
+       PRESS BAR
+    ============================================================ */
+    .press-bar {
+      background: #f8f9fc;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid #eef0f5;
+    }
+    .press-bar .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem 3rem;
+    }
+    .press-label {
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #8a8aaa;
+    }
+    .press-link {
+      font-weight: 400;
+      font-size: 0.95rem;
+      color: #6a6a8a;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .press-link:hover { color: #533afd; }
+    .press-link .press-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #533afd;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       VIDEO REEL
+    ============================================================ */
+    .video-reel {
+      background: #ffffff;
+    }
+    .video-reel h2 {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .video-reel .subtitle {
+      text-align: center;
+      color: #8a8aaa;
+      max-width: 500px;
+      margin: 0 auto 3rem;
+    }
+    .reel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .reel-item {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(50,50,93,0.12);
+      background: #f8f9fc;
+      aspect-ratio: 9 / 16;
+      position: relative;
+    }
+    .reel-item iframe,
+    .reel-item blockquote {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .reel-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 2rem;
+      text-align: center;
+      color: #8a8aaa;
+    }
+    .reel-placeholder .icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+      opacity: 0.3;
+    }
+    .reel-placeholder .label {
+      font-size: 0.8rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ============================================================
+       WORKSHOPS
+    ============================================================ */
+    .workshops {
+      background: #f8f9fc;
+    }
+    .workshops h2 {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .workshops .subtitle {
+      text-align: center;
+      color: #8a8aaa;
+      max-width: 520px;
+      margin: 0 auto 3.5rem;
+    }
+    .workshop-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .workshop-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 4px 14px rgba(50,50,93,0.1);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .workshop-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(50,50,93,0.18);
+    }
+    .workshop-card.featured {
+      border-top: 4px solid #533afd;
+      position: relative;
+    }
+    .workshop-card.featured::before {
+      content: 'Most Popular';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #533afd;
+      color: #fff;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.3rem 1rem;
+      border-radius: 100px;
+    }
+    .workshop-card h3 { margin-bottom: 0.35rem; }
+    .workshop-card .price {
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: #061b31;
+      margin: 0.5rem 0;
+    }
+    .workshop-card .price span {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #8a8aaa;
+    }
+    .workshop-card .price-note {
+      font-size: 0.85rem;
+      color: #ea2261;
+      margin-bottom: 1.25rem;
+    }
+    .workshop-card .features {
+      flex: 1;
+      margin-bottom: 2rem;
+    }
+    .workshop-card .features li {
+      padding: 0.4rem 0;
+      font-size: 0.95rem;
+      color: #5a5a7a;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+    .workshop-card .features li::before {
+      content: '✦';
+      color: #533afd;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      margin-top: 0.25rem;
+    }
+
+    /* ============================================================
+       PRIVATE EVENTS
+    ============================================================ */
+    .private-events {
+      background: #1c1e54;
+      color: #ffffff;
+    }
+    .private-events h2 {
+      color: #ffffff;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .private-events .subtitle {
+      text-align: center;
+      color: rgba(255,255,255,0.55);
+      max-width: 520px;
+      margin: 0 auto 3.5rem;
+    }
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .event-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .event-card:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-3px);
+    }
+    .event-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .event-card h3 { color: #ffffff; margin-bottom: 0.35rem; }
+    .event-card .price {
+      font-size: 2rem;
+      font-weight: 300;
+      color: #f96bee;
+      margin: 0.5rem 0;
+    }
+    .event-card .price span {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+    }
+    .event-card p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ============================================================
+       GALLERY
+    ============================================================ */
+    .gallery {
+      background: #ffffff;
+    }
+    .gallery h2 {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .gallery .subtitle {
+      text-align: center;
+      color: #8a8aaa;
+      max-width: 480px;
+      margin: 0 auto 3rem;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .gallery-item {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(50,50,93,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      aspect-ratio: 4 / 3;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+    .gallery-item:hover {
+      box-shadow: 0 12px 28px rgba(50,50,93,0.18);
+    }
+    .gallery-item.tall {
+      aspect-ratio: 3 / 4;
+    }
+
+    /* ============================================================
+       FAQ
+    ============================================================ */
+    .faq {
+      background: #f8f9fc;
+    }
+    .faq h2 {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .faq .subtitle {
+      text-align: center;
+      color: #8a8aaa;
+      max-width: 480px;
+      margin: 0 auto 3rem;
+    }
+    .faq-list {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .faq-item {
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(50,50,93,0.08);
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+    .faq-item:hover { box-shadow: 0 4px 16px rgba(50,50,93,0.12); }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1.25rem 1.5rem;
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 400;
+      font-size: 1.05rem;
+      color: #061b31;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .faq-question .faq-toggle {
+      font-size: 1.2rem;
+      color: #533afd;
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-toggle {
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+    }
+    .faq-answer-inner {
+      padding: 0 1.5rem 1.25rem;
+      font-size: 0.95rem;
+      color: #6a6a8a;
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    .about {
+      background: #ffffff;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-image {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(50,50,93,0.15);
+    }
+    .about-image img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+    }
+    .about-content h2 { margin-bottom: 1.25rem; }
+    .about-content p {
+      color: #5a5a7a;
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+    }
+    .about-content .signoff {
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.8rem;
+      color: #533afd;
+      margin-top: 1.5rem;
+    }
+    .about-content .btn {
+      margin-top: 0.5rem;
+    }
+
+    /* ============================================================
+       FINAL CTA
+    ============================================================ */
+    .final-cta {
+      background: #1c1e54;
+      color: #ffffff;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .final-cta::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(83,58,253,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .final-cta::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(249,107,238,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .final-cta .container { position: relative; z-index: 1; }
+    .final-cta h2 { color: #ffffff; margin-bottom: 1rem; }
+    .final-cta .cta-text {
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+      color: rgba(255,255,255,0.65);
+      font-size: 1.1rem;
+    }
+    .final-cta .loss-aversion {
+      background: rgba(234,34,97,0.12);
+      border: 1px solid rgba(234,34,97,0.3);
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+      max-width: 520px;
+      margin: 0 auto 2rem;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
+    }
+    .final-cta .loss-aversion strong {
+      color: #ea2261;
+      font-weight: 600;
+    }
+    .final-cta .email-contact {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+    }
+    .final-cta .email-contact a {
+      color: #b8aeff;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+    .final-cta .email-contact a:hover { color: #ffffff; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      background: #0a0e2a;
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer a { color: rgba(255,255,255,0.5); transition: color 0.2s; }
+    .footer a:hover { color: #b8aeff; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 768px) {
+      section { padding: 4rem 0; }
+      .container { padding: 0 1.25rem; }
+      .hero-content { text-align: center; }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .hero-cta-group { justify-content: center; }
+      .hero-trust { justify-content: center; flex-wrap: wrap; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-image img { height: 280px; }
+      .workshop-cards { grid-template-columns: 1fr; }
+      .reel-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+      .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+      .events-grid { grid-template-columns: 1fr; }
+      .press-bar .container { gap: 1rem; }
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: 2.2rem; }
+      h2 { font-size: 1.7rem; }
+      .hero-cta-group { flex-direction: column; align-items: stretch; }
+      .hero-cta-group .btn { justify-content: center; }
+      .reel-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="champion-badge">
+          <span class="star">★</span>
+          <span>Ottawa's #1 Hands-On Ice Sculpting Workshop</span>
+        </div>
+        <h1>Anyone Can<br><span class="accent">Sculpt Ice</span></h1>
+        <p class="hero-sub">
+          Transform a 300-lb block of crystal-clear ice into your own frozen masterpiece — no experience required. Ottawa's only beginner-friendly ice carving workshop.
+        </p>
+        <div class="hero-cta-group">
+          <a href="https://www.eventbrite.ca/e/anyone-can-sculpt-ice-ottawas-hands-on-ice-sculpting-workshop-registration-1965689434012?aff=oddtdtcreator" class="btn btn-primary" target="_blank" rel="noopener">
+            Reserve Your Block →
+          </a>
+          <a href="#workshops" class="btn btn-secondary">Explore Workshops</a>
+        </div>
+        <div class="hero-trust">
+          <div class="avatars">
+            <span>★</span>
+            <span>✦</span>
+            <span>❄</span>
+            <span>◆</span>
+          </div>
+          <span>Join 400+ carvers who've shaped their first ice sculpture</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PRESS BAR
+  ============================================================ -->
+  <section class="press-bar">
+    <div class="container">
+      <span class="press-label">As Seen On</span>
+      <a href="https://www.ctvnews.ca/ottawa/video/2026/11/05/ottawa-workshop-teaches-beginners-to-sculpt-ice/" class="press-link" target="_blank" rel="noopener">
+        <span class="press-dot"></span> CTV News Ottawa
+      </a>
+      <a href="https://www.cbc.ca/listen/live-radio/1-98-in-town-and-out/clip/16184760-ice-carving-workshops" class="press-link" target="_blank" rel="noopener">
+        <span class="press-dot"></span> CBC Radio
+      </a>
+      <a href="https://www.ottawaparentingtimes.ca/learn-to-carve-ice-in-the-capital/" class="press-link" target="_blank" rel="noopener">
+        <span class="press-dot"></span> Ottawa Parenting Times
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       VIDEO REEL
+  ============================================================ -->
+  <section class="video-reel" id="video-reel">
+    <div class="container">
+      <h2>See It in Action</h2>
+      <p class="subtitle">Watch beginners transform blocks of ice into stunning sculptures.</p>
+      <div class="reel-grid">
+
+        <!-- TikTok 1: @juliaxweber -->
+        <div class="reel-item">
+          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@juliaxweber/video/7620966160967814420" data-video-id="7620966160967814420" style="max-width:100%;min-width:0;width:100%;height:100%;">
+          </blockquote>
+        </div>
+
+        <!-- TikTok 2: @anyonecansculptice -->
+        <div class="reel-item">
+          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@anyonecansculptice/video/7713379463412698376" data-video-id="7713379463412698376" style="max-width:100%;min-width:0;width:100%;height:100%;">
+          </blockquote>
+        </div>
+
+        <!-- TikTok 3: @anyonecansculptice -->
+        <div class="reel-item">
+          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@anyonecansculptice/video/7557430369281182983" data-video-id="7557430369281182983" style="max-width:100%;min-width:0;width:100%;height:100%;">
+          </blockquote>
+        </div>
+
+        <!-- YouTube: Kingfisher -->
+        <div class="reel-item">
+          <iframe src="https://www.youtube.com/embed/5_Cppy_TBog" title="Ice Sculpting - Kingfisher" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <!-- Placeholder 5 -->
+        <div class="reel-item">
+          <div class="reel-placeholder">
+            <div class="icon">❄</div>
+            <div class="label">More videos coming soon</div>
+          </div>
+        </div>
+
+        <!-- Placeholder 6 -->
+        <div class="reel-item">
+          <div class="reel-placeholder">
+            <div class="icon">🎥</div>
+            <div class="label">Your sculpture could be here</div>
+          </div>
+        </div>
+
+        <!-- Placeholder 7 -->
+        <div class="reel-item">
+          <div class="reel-placeholder">
+            <div class="icon">✨</div>
+            <div class="label">New content weekly</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WORKSHOPS
+  ============================================================ -->
+  <section class="workshops" id="workshops">
+    <div class="container">
+      <span class="section-label">Workshops</span>
+      <h2>Find Your Ice</h2>
+      <p class="subtitle">Two paths into ice sculpting — both start with a block of ice and end with a sculpture you'll be proud of.</p>
+      <div class="workshop-cards">
+
+        <!-- Intro Workshop -->
+        <div class="workshop-card featured">
+          <h3>Intro to Ice Carving</h3>
+          <div class="price">$33 <span>/ person</span></div>
+          <div class="price-note">$38 at the door — book online to save</div>
+          <ul class="features">
+            <li>2-hour hands-on session with a 300-lb ice block</li>
+            <li>All tools, safety gear, and materials included</li>
+            <li>Step-by-step guidance from a professional carver</li>
+            <li>Take home photos of your finished sculpture</li>
+            <li>Perfect for absolute beginners — no experience needed</li>
+          </ul>
+          <a href="https://www.eventbrite.ca/e/anyone-can-sculpt-ice-ottawas-hands-on-ice-sculpting-workshop-registration-1965689434012?aff=oddtdtcreator" class="btn btn-primary" target="_blank" rel="noopener" style="width:100%;justify-content:center;">
+            Book Intro Workshop →
+          </a>
+        </div>
+
+        <!-- Pro Workshop -->
+        <div class="workshop-card">
+          <h3>Ice Carver Pro</h3>
+          <div class="price">$55 <span>/ person</span></div>
+          <div class="price-note">&nbsp;</div>
+          <ul class="features">
+            <li>3.5-hour advanced session with larger ice blocks</li>
+            <li>Learn chainsaw carving techniques &amp; fine detailing</li>
+            <li>Introduction to ice carving tools &amp; maintenance</li>
+            <li>Design your own sculpture from concept to finish</li>
+            <li>Prerequisite: Intro workshop or equivalent experience</li>
+          </ul>
+          <a href="https://www.eventbrite.ca/e/ice-carver-pro-intro-workshop-tickets-2004169864014?aff=oddtdtcreator" class="btn btn-outline" target="_blank" rel="noopener" style="width:100%;justify-content:center;">
+            Book Pro Workshop →
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PRIVATE EVENTS
+  ============================================================ -->
+  <section class="private-events" id="events">
+    <div class="container">
+      <span class="section-label" style="color:#b8aeff;">Private Events</span>
+      <h2 class="text-white">Celebrate with Ice</h2>
+      <p class="subtitle">Birthday parties, team outings, corporate events — we bring the ice, you bring the creativity.</p>
+      <div class="events-grid">
+
+        <!-- Birthday -->
+        <div class="event-card">
+          <div class="icon">🎂</div>
+          <h3>Birthday Parties</h3>
+          <div class="price">$300 <span>/ group (up to 8)</span></div>
+          <p>Private 2-hour session for your group. Includes all tools, instruction, and a dedicated ice block per participant. Your birthday, frozen in time.</p>
+          <a href="https://www.eventbrite.ca/e/anyone-can-sculpt-ice-ottawas-hands-on-ice-sculpting-workshop-registration-1965689434012?aff=oddtdtcreator" class="btn btn-secondary" target="_blank" rel="noopener">Inquire About Birthdays →</a>
+        </div>
+
+        <!-- Team Building -->
+        <div class="event-card">
+          <div class="icon">🤝</div>
+          <h3>Team Building</h3>
+          <div class="price">Custom <span>pricing</span></div>
+          <p>Corporate groups, clubs, and organizations. Collaborative sculpting challenges, team ice luge carving, and catered options available. Custom rates for 10+ participants.</p>
+          <a href="mailto:ottawa@anyonecansculptice.com" class="btn btn-secondary">Request Team Quote →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GALLERY
+  ============================================================ -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <span class="section-label">Gallery</span>
+      <h2>Frozen Art</h2>
+      <p class="subtitle">Every sculpture started as a blank block — here's what our students created.</p>
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="https://www.anyonecansculptice.com/assets/gallery/star-sculpture-800.jpg" alt="Star ice sculpture" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://www.anyonecansculptice.com/assets/gallery/heart-sculpture-800.jpg" alt="Heart ice sculpture" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://www.anyonecansculptice.com/assets/gallery/horse-sculpture-800.jpg" alt="Horse ice sculpture" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://www.anyonecansculptice.com/assets/gallery/carving-star-800.jpg" alt="Student carving a star sculpture" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://www.anyonecansculptice.com/assets/gallery/angled-star-800.jpg" alt="Angled view of a star ice sculpture" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://www.anyonecansculptice.com/assets/gallery/student-star-800.jpg" alt="Student with their star ice sculpture" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FAQ
+  ============================================================ -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <span class="section-label">FAQ</span>
+      <h2>Common Questions</h2>
+      <p class="subtitle">Everything you're wondering about carving ice for the first time.</p>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+            Do I need any experience or artistic ability?
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">None at all. Our Intro workshop is designed for absolute beginners. We provide stencils, step-by-step guidance, and one-on-one coaching. If you can hold a chisel, you can carve ice — we promise.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+            What should I wear?
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Dress for a cold outdoor activity — warm boots, gloves or mittens, and layered clothing. The workshop space is sheltered but unheated (it's ice, after all). We provide safety glasses, aprons, and all tools.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+            Can I bring my sculpture home?
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes — though ice melts, so plan to enjoy it the same day. We encourage taking photos and videos throughout the process. Many students gift their sculpture to a friend or display it at a party before it naturally returns to water.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+            How long does a workshop last?
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">The Intro workshop runs 2 hours. The Pro workshop runs 3.5 hours. Arrive 10 minutes early to check in and gear up. Sessions run rain, snow, or shine — Ottawa winters are part of the experience.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+            Is it safe? Do I need to sign a waiver?
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes, safety is our top priority. All participants must sign a waiver before starting. We provide safety glasses and aprons, and our instructors supervise every step. Chainsaws in the Pro workshop are instructor-operated only.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+            What's your cancellation policy?
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Full refund up to 48 hours before your session. Within 48 hours, you can reschedule to another available date at no extra charge. We never want the weather to stop you — if we cancel due to extreme conditions, you get a full refund or priority rescheduling.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT
+  ============================================================ -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="https://www.anyonecansculptice.com/assets/kingfisher.jpg" alt="Suguru Kanbayashi ice sculpting the Kingfisher" loading="lazy">
+        </div>
+        <div class="about-content">
+          <span class="section-label">About</span>
+          <h2>Meet Suguru Kanbayashi</h2>
+          <p>
+            After a decade of carving ice for hotels, galas, and international competitions, Suguru Kanbayashi wanted to share the craft that changed his life. He founded <strong>Anyone Can Sculpt Ice</strong> in Ottawa to prove that creating art from a frozen block isn't reserved for professionals — it's something anyone can do.
+          </p>
+          <p>
+            Suguru's teaching philosophy is simple: meet you where you are. Whether it's your first time holding a chisel or you're ready for chainsaw techniques, he guides each student with patience, humour, and an infectious love for the medium.
+          </p>
+          <p>
+            When he's not teaching, Suguru competes in international ice carving championships and creates commissioned pieces for events across Canada.
+          </p>
+          <div class="signoff">— Suguru Kanbayashi, Lead Carver &amp; Founder</div>
+          <a href="https://www.eventbrite.ca/e/anyone-can-sculpt-ice-ottawas-hands-on-ice-sculpting-workshop-registration-1965689434012?aff=oddtdtcreator" class="btn btn-primary" target="_blank" rel="noopener" style="margin-top:1rem;">
+            Carve With Suguru →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FINAL CTA
+  ============================================================ -->
+  <section class="final-cta" id="book">
+    <div class="container">
+      <h2>Your Ice Block Is Waiting</h2>
+      <p class="cta-text">
+        Every session has limited blocks — once they're gone, the next available date may be weeks away. Don't let the perfect memory melt away.
+      </p>
+      <div class="loss-aversion">
+        <strong>⚠ Only 8 blocks per session.</strong> Our Intro workshops sell out 2–3 weeks in advance. If you're reading this and thinking "I'll book later" — that later might be a month from now.
+      </div>
+      <a href="https://www.eventbrite.ca/e/anyone-can-sculpt-ice-ottawas-hands-on-ice-sculpting-workshop-registration-1965689434012?aff=oddtdtcreator" class="btn btn-primary" target="_blank" rel="noopener" style="font-size:1.15rem;padding:1.1rem 2.8rem;">
+        Reserve Your Block Now →
+      </a>
+      <div class="email-contact">
+        Questions? <a href="mailto:ottawa@anyonecansculptice.com">ottawa@anyonecansculptice.com</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Anyone Can Sculpt Ice &middot; Ottawa, Canada &middot; <a href="mailto:ottawa@anyonecansculptice.com">ottawa@anyonecansculptice.com</a></p>
+    </div>
+  </footer>
+
+  <!-- TikTok Embed Script -->
+  <script async src="https://www.tiktok.com/embed.js"></script>
+
+</body>
+</html>
