@@ -1,0 +1,14 @@
+---
+layout: default
+title: Anyone Can Sculpt Ice — Ottawa's Hands-On Ice Sculpting Workshops
+---
+
+{% include sections/hero.html %}
+{% include sections/press-bar.html %}
+{% include sections/objections.html %}
+{% include sections/workshops.html %}
+{% include sections/private-events.html %}
+{% include sections/gallery.html %}
+{% include sections/faq.html %}
+{% include sections/about.html %}
+{% include sections/final-cta.html %}
